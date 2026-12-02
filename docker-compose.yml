@@ -1,0 +1,60 @@
+# Docker Compose configuration for LLM Cost Autopilot Gateway (Phase 8)
+# Standalone local/container run (in-memory cache + persistent SQLite):
+#   docker compose up --build
+# With optional Redis cache service enabled:
+#   REDIS_ENABLED=true REDIS_URL=redis://redis:6379/0 docker compose --profile with-redis up --build
+
+services:
+  gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: llm-cost-autopilot-gateway
+    ports:
+      - "${PORT:-8000}:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "8000"
+      DATABASE_PATH: "/app/data/gateway.db"
+      DEMO_MODE: "${DEMO_MODE:-false}"
+      REDIS_ENABLED: "${REDIS_ENABLED:-false}"
+      REDIS_URL: "${REDIS_URL:-redis://redis:6379/0}"
+    volumes:
+      - gateway_data:/app/data
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request, sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/monitoring/readiness', timeout=3).status == 200 else 1)",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: llm-cost-autopilot-redis
+    profiles:
+      - with-redis
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  gateway_data:
+  redis_data:

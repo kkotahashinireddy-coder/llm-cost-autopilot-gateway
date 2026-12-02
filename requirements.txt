@@ -1,0 +1,29 @@
+# ─── Core framework ────────────────────────────────────────────────────────────
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+# pydantic-core does not yet have pre-built wheels for Python 3.14 at 2.27.x;
+# allow pip to resolve the latest compatible release that ships a wheel.
+pydantic>=2.10,<3.0
+pydantic-settings>=2.6,<3.0
+
+# ─── LLM Providers ─────────────────────────────────────────────────────────────
+# Official Google Gemini SDK (new unified SDK, not the legacy google-generativeai).
+google-genai>=3.6,<4.0
+# Official OpenAI SDK
+openai>=1.50.0,<2.0.0
+
+# ─── Testing ───────────────────────────────────────────────────────────────────
+pytest==8.3.4
+pytest-asyncio==0.24.0
+httpx==0.28.1          # Required by FastAPI TestClient
+
+# ─── Code quality (optional, used in CI) ──────────────────────────────────────
+ruff==0.8.4
+mypy==1.14.0
+
+# ─── Machine Learning & Intelligent Routing (Phase 6) ─────────────────────────
+scikit-learn>=1.9.0
+joblib>=1.6.0
+
+# ─── Optional Distributed Cache (Phase 8) ────────────────────────────────────
+redis>=5.2.0

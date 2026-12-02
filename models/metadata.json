@@ -1,0 +1,139 @@
+{
+  "version": "2.0.0",
+  "timestamp": "2026-12-01T14:21:56Z",
+  "classes": [
+    "SIMPLE",
+    "MEDIUM",
+    "COMPLEX"
+  ],
+  "training_samples": 57,
+  "cv_methodology": "leakage_free_pipeline_stratified_4fold",
+  "leakage_free_cv": true,
+  "default_classifier": "gradient_boosting",
+  "feature_pipeline_path": "models\\feature_pipeline.joblib",
+  "feature_count": 313,
+  "classifiers": {
+    "logistic_regression": {
+      "name": "logistic_regression",
+      "algorithm": "LogisticRegression",
+      "artifact_path": "models\\logistic_regression.joblib",
+      "artifact_size_bytes": 8431,
+      "cv_accuracy": 0.9155,
+      "cv_oof_accuracy": 0.9123,
+      "cv_precision_macro": 0.9257,
+      "cv_recall_macro": 0.9122,
+      "macro_f1": 0.9186,
+      "cv_oof_f1_macro": 0.9182,
+      "cv_confusion_matrix": [
+        [
+          23,
+          2,
+          0
+        ],
+        [
+          2,
+          18,
+          0
+        ],
+        [
+          0,
+          1,
+          11
+        ]
+      ],
+      "avg_inference_latency_ms": 0.585,
+      "training_time_ms": 32.16,
+      "classes": [
+        "SIMPLE",
+        "MEDIUM",
+        "COMPLEX"
+      ]
+    },
+    "random_forest": {
+      "name": "random_forest",
+      "algorithm": "RandomForestClassifier",
+      "artifact_path": "models\\random_forest.joblib",
+      "artifact_size_bytes": 223345,
+      "cv_accuracy": 0.9476,
+      "cv_oof_accuracy": 0.9474,
+      "cv_precision_macro": 0.9565,
+      "cv_recall_macro": 0.9167,
+      "macro_f1": 0.9273,
+      "cv_oof_f1_macro": 0.9291,
+      "cv_confusion_matrix": [
+        [
+          25,
+          0,
+          0
+        ],
+        [
+          0,
+          20,
+          0
+        ],
+        [
+          0,
+          3,
+          9
+        ]
+      ],
+      "avg_inference_latency_ms": 1.051,
+      "training_time_ms": 257.01,
+      "classes": [
+        "SIMPLE",
+        "MEDIUM",
+        "COMPLEX"
+      ]
+    },
+    "gradient_boosting": {
+      "name": "gradient_boosting",
+      "algorithm": "GradientBoostingClassifier",
+      "artifact_path": "models\\gradient_boosting.joblib",
+      "artifact_size_bytes": 187353,
+      "cv_accuracy": 0.9821,
+      "cv_oof_accuracy": 0.9825,
+      "cv_precision_macro": 0.9841,
+      "cv_recall_macro": 0.9867,
+      "macro_f1": 0.9848,
+      "cv_oof_f1_macro": 0.9851,
+      "cv_confusion_matrix": [
+        [
+          24,
+          1,
+          0
+        ],
+        [
+          0,
+          20,
+          0
+        ],
+        [
+          0,
+          0,
+          12
+        ]
+      ],
+      "avg_inference_latency_ms": 0.531,
+      "training_time_ms": 398.72,
+      "classes": [
+        "SIMPLE",
+        "MEDIUM",
+        "COMPLEX"
+      ]
+    }
+  },
+  "routing_mapping": {
+    "SIMPLE": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash"
+    },
+    "MEDIUM": {
+      "provider": "openai",
+      "model": "gpt-4o-mini"
+    },
+    "COMPLEX": {
+      "provider": "openai",
+      "model": "gpt-4o"
+    }
+  }
+}
